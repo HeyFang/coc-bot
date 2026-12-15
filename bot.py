@@ -207,7 +207,7 @@ def deploy_clustered(edge_points, count=12, repeat=2):
         human_tap(x, y)
         taps_done += 1
         # Random pause between troops like a human would
-        time.sleep(random.uniform(0.15, 0.5))
+        time.sleep(random.uniform(0.05, 0.2))
 
     print(f"  → done ({taps_done} taps for {count} troops)")
 
@@ -290,9 +290,9 @@ def run_attack():
     human_sleep(6, 10)  # ← matchmaking wait, varied
 
      # --- STATE 4: Enemy Base — Loot Check ---
-    GOLD_MIN   = 800_000
-    ELIXIR_MIN = 800_000
-    DARK_MIN   = 8_000
+    GOLD_MIN   = 1_000_000
+    ELIXIR_MIN = 1_000_000
+    DARK_MIN   = 10_000
     MAX_SKIPS = 15  # don't skip forever, give up after this many
     skips = 0
 
@@ -300,7 +300,7 @@ def run_attack():
         print(f"[State 4] Checking loot (skip #{skips})...")
         gold, elixir, dark = read_loot()
 
-        if gold >= GOLD_MIN or elixir >= ELIXIR_MIN or dark >= DARK_MIN:
+        if gold >= GOLD_MIN or elixir >= ELIXIR_MIN: #or dark >= DARK_MIN:
             print(f"  → loot good! (gold:{gold:,} elixir:{elixir:,}), attacking...")
             break  # exit loop and attack
 
@@ -331,26 +331,34 @@ def run_attack():
 
     visualize_edge(edge_points)
 
-    # Deploy dragons
-    print("[State 4] Deploying dragons...")
-    find_and_tap("templates/dragon_icon.png")
+    # Deploy troop1
+    print("[State 4] Deploying troop1...")
+    find_and_tap("templates/meteor_golem_icon.png")
     human_sleep(0.4, 0.8)
-    deploy_clustered(edge_points, count=16, repeat=1)
+    deploy_clustered(edge_points, count=60, repeat=1)
     human_sleep(0.3, 1)
+    #
+    # #deploy troop2 
+    # print("[State 4] Deploying dragons...")
+    # find_and_tap("templates/g_trhower_icon.png")
+    # human_sleep(0.4, 0.8)
+    # deploy_clustered(edge_points, count=65, repeat=1)
+    # human_sleep(0.3, 1)
 
-    # Deploy heroes
-    print("[State 4] Deploying heroes...")
-    deploy_hero("templates/king_icon.png", edge_points, repeats=3)
-    human_sleep(0.4, 0.9)
-    deploy_hero("templates/queen_icon.png", edge_points, repeats=3)
-    human_sleep(0.4, 0.9)
-    deploy_hero("templates/warden_icon.png", edge_points, repeats=3)
-    human_sleep(0.5, 1.2)
 
-    # Wait for heroes to enter base then use abilities
-    print("[State 4] Waiting for heroes to enter base...")
-    human_sleep(5, 15)
-    use_hero_abilities(edge_points)
+    # # Deploy heroes
+    # print("[State 4] Deploying heroes...")
+    # deploy_hero("templates/king_icon.png", edge_points, repeats=3)
+    # human_sleep(0.4, 0.9)
+    # deploy_hero("templates/queen_icon.png", edge_points, repeats=3)
+    # human_sleep(0.4, 0.9)
+    # deploy_hero("templates/warden_icon.png", edge_points, repeats=3)
+    # human_sleep(0.5, 1.2)
+    #
+    # # Wait for heroes to enter base then use abilities
+    # print("[State 4] Waiting for heroes to enter base...")
+    # human_sleep(5, 15)
+    # use_hero_abilities(edge_points)
 
     # --- STATE 5: Wait for battle ---
     print("[State 5] Waiting for battle to finish...")
@@ -451,8 +459,8 @@ def read_loot():
 
 # if __name__ == "__main__":
 #     save_screenshot()
-#     crop_template(x=350, y=620, w=70, h=85, filename="switch_icon.png")
-
+#     crop_template(x=410, y=640, w=70, h=65, filename="meteor_golem_icon.png")
+#
 
 #--- MAIN LOOP ---
 if __name__ == "__main__":
